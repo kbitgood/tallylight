@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy policy · Tallylight</title>
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header><a href="/" class="brand"><img src="/mark.svg" width="40" height="40" alt="">Tallylight</a>
+<nav aria-label="Main"><a href="/setup">Setup</a><a href="/support">Support</a><a href="/privacy" aria-current="page">Privacy</a><a href="/terms">Terms</a></nav></header>
+<main>
+<h1>Privacy policy</h1>
+<p>Tallylight is an independent project that syncs Zoom presence across linked browsers. This policy covers the hosted service at tallylight.kbit.ca and its Chrome extension.</p>
+<h2>Browser data</h2>
+<p>On meet.google.com, Tallylight checks for a visible leave button. It sends a random tab ID, sequence number and call activity flag, repeating every 25 seconds during calls. It sends no meeting links, titles, participants, screen contents, audio, video or chat.</p>
+<p>Extension storage holds a local device credential for reporting calls and managing browsers. Session storage holds a temporary pairing verifier.</p>
+<h2>Zoom and Cloudflare</h2>
+<p>Tallylight checks your Zoom profile email and status for eligibility. For invited testers, the service keeps a private list of approved emails and stores a hash of the email with the connection to check access. It groups browsers by hashed Zoom user ID and stores encrypted access and refresh tokens. It reads and updates presence, keeping your previous status for restoration.</p>
+<p>Cloudflare hosts the service and processes network data including IP addresses. Connections use HTTPS. Application logging is off. These pages use no advertising or analytics scripts.</p>
+<h2>Retention</h2>
+<ul>
+<li>Sign-in cookies last ten minutes. Pairing codes expire after five minutes or one use.</li>
+<li>Tabs expire after 110 seconds of silence. Sequence records reject late events for up to another 110 seconds. Cleanup may lag.</li>
+<li>Registrations expire after 90 days. Reviewer access lasts up to 14 days from invitation. A used-code marker without identity lasts until expiry.</li>
+</ul>
+<h2>Your data</h2>
+<p>For access, correction or deletion requests during testing, use the private channel where you received your invitation. You can also ask to have your email removed from the private access list. Disconnecting alone leaves that entry in place. Never put personal details, codes or meeting information in a public issue.</p>
+<p>When the last browser disconnects or expires, or Zoom confirms removal, Tallylight deletes the grant, registrations and call state. A timestamp blocks old pairing attempts for five minutes. <a href="/setup#remove">Disconnect and remove Tallylight</a> to revoke access and clear local storage.</p>
+</main>
+<footer><a href="/">Tallylight</a><nav aria-label="Footer"><a href="/setup">Setup</a><a href="/support">Support</a><a href="/privacy" aria-current="page">Privacy</a><a href="/terms">Terms</a></nav></footer>
+</body>
+</html>

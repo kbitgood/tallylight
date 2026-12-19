@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Tallylight syncs Zoom presence with Google Meet across browser tabs. Try the two-call demo or explore the open-source extension.">
+<title>Zoom presence for Google Meet · Tallylight</title>
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header><a href="/" class="brand"><img src="/mark.svg" width="40" height="40" alt="">Tallylight</a>
+<nav aria-label="Main"><a href="/setup">Setup</a><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav></header>
+<main class="home">
+<section class="hero">
+<div class="intro">
+<h1>In a Meet call?<br><span>Let Zoom know.</span></h1>
+<p>Tallylight sets your Zoom status to <strong>In a Zoom Meeting</strong> when you join Google Meet. It tries to restore your previous status after the last call ends, even across linked browsers.</p>
+<a class="cta" href="https://github.com/kbitgood/tallylight">View on GitHub <span aria-hidden="true">↗</span></a>
+<p class="release">Open source · Public installation and Zoom sign-in pending</p>
+</div>
+<figure class="demo">
+<div class="desk">
+<h2>Try two Meet tabs</h2>
+<p>Switch each call on or off.</p>
+<fieldset class="tabs" aria-label="Simulated Google Meet calls">
+<input id="one" type="checkbox" checked><label for="one">Meet tab 1</label>
+<input id="two" type="checkbox"><label for="two">Meet tab 2</label>
+<div class="tracks" aria-hidden="true"></div>
+<output aria-live="polite">Zoom status<span class="free">Available</span><span class="busy">In a Zoom Meeting</span></output>
+</fieldset>
+</div>
+<figcaption>Demo only. Your Zoom account stays untouched.</figcaption>
+</figure>
+</section>
+<section class="notes">
+<div><h2>Already on Do Not Disturb?</h2><p>Tallylight leaves it alone. It only switches you into a meeting if you start from Available or Away. <a href="/support">See what can delay an update</a>.</p></div>
+<div><h2>What call data does it send?</h2><p>A random tab ID, a sequence number and whether you’re on a call. Meeting links, names, audio and video stay out of Tallylight. <a href="/privacy">Read the privacy policy</a>.</p></div>
+</section>
+</main>
+<footer><a href="/">Tallylight</a><nav aria-label="Footer"><a href="/setup">Setup</a><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav></footer>
+</body>
+</html>

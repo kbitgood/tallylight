@@ -1,0 +1,58 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tallylight-pilot",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-18",
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": {
+    "enabled": false
+  },
+  "vars": {
+    "ORIGIN": "http://localhost:8787",
+    "SHADOW_MODE": "true"
+  },
+  "secrets": {
+    "required": [
+      "TOKEN_KEY",
+      "ZOOM_CLIENT_ID",
+      "PILOT_EMAILS"
+    ]
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "PRESENCE",
+        "class_name": "Presence"
+      },
+      {
+        "name": "PAIRING",
+        "class_name": "Pairing"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "Presence",
+        "Pairing"
+      ]
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "AUTH_LIMIT",
+      "namespace_id": "56481937",
+      "simple": {
+        "limit": 30,
+        "period": 60
+      }
+    }
+  ],
+  "assets": {
+    "directory": "./production/public",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  }
+}

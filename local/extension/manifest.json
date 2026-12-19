@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Tallylight Local",
+  "version": "1.1.1",
+  "description": "Sync Google Meet call presence with Zoom through a local relay.",
+  "host_permissions": [
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://meet.google.com/*"
+      ],
+      "js": [
+        "meet.user.js"
+      ]
+    }
+  ]
+}

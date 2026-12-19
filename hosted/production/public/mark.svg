@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 128 128">
+  <title>Folded T</title>
+  <path fill="#5528b4" d="M44 43H84V93L44 119Z"/>
+  <path fill="#b82083" d="M44 74 84 46V93L44 119Z"/>
+  <path fill="#ff5296" d="M44 74 84 102 44 119Z"/>
+  <path fill="#8745fa" d="M4 47 31 9H97L124 47Z"/>
+  <path fill="#e083ff" d="M4 47 31 9H74L47 47Z"/>
+  <circle cx="84" cy="28" r="12" fill="#ff5296" stroke="#ffffff" stroke-width="3"/>
+</svg>

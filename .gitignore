@@ -1,0 +1,8 @@
+target/
+.local/
+.DS_Store
+.env*
+*.log
+*.pem
+*.p12
+.dev.vars*

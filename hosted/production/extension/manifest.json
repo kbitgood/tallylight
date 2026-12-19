@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Tallylight",
+  "version": "1.0.0",
+  "minimum_chrome_version": "102",
+  "description": "Sync Zoom presence with Google Meet calls across linked browsers.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://tallylight.kbit.ca/*"],
+  "homepage_url": "https://tallylight.kbit.ca/setup",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_title": "Tallylight",
+    "default_popup": "popup.html",
+    "default_icon": {"16": "icons/16.png", "32": "icons/32.png"}
+  },
+  "background": {"service_worker": "worker.js"},
+  "content_scripts": [{"matches": ["https://meet.google.com/*"], "js": ["meet.js"]}]
+}

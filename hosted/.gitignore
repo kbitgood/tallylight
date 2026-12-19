@@ -1,0 +1,10 @@
+node_modules/
+.wrangler/
+.dev.vars*
+.env*
+coverage/
+worker-configuration.d.ts
+*.tsbuildinfo
+*.log
+dist/
+*.zip

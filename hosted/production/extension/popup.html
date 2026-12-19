@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tallylight</title>
+<link rel="stylesheet" href="popup.css">
+<script defer src="popup.js"></script>
+</head>
+<body>
+<header><img src="icons/48.png" alt="" width="34" height="34">Tallylight</header>
+<main>
+<div id="signal" aria-hidden="true"><span>Meet</span><i></i><span>Zoom</span></div>
+<h1 id="heading">Checking connection…</h1>
+<p id="description"></p>
+<p role="alert" hidden id="error"></p>
+<section hidden id="start"><button id="connect">Connect Zoom</button></section>
+<form hidden id="pair">
+<label for="code">Single-use code</label>
+<input id="code" required autocomplete="off" autocorrect="off" spellcheck="false" pattern="[A-Za-z0-9_\-]{22}" maxlength="22">
+<button>Finish setup</button>
+<button type="button" class="plain" id="restart">Start over</button>
+</form>
+<section hidden id="account">
+<output id="counter"></output>
+<button id="refresh">Refresh status</button>
+<button id="revoke" class="plain">Unlink this browser</button>
+<button id="disconnect" class="plain danger">Disconnect all browsers</button>
+</section>
+<section hidden id="confirm">
+<button id="yes">Confirm</button><button class="plain" id="cancel">Cancel</button>
+</section>
+</main>
+<footer><a target="_blank" rel="noopener" href="https://tallylight.kbit.ca/setup">Setup</a>
+<a target="_blank" rel="noopener" href="https://tallylight.kbit.ca/privacy">Privacy</a>
+<a target="_blank" rel="noopener" href="https://tallylight.kbit.ca/support">Support</a></footer>
+</body>
+</html>

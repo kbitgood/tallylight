@@ -1,0 +1,25 @@
+:root{background:#fff;color:#281c48;font:15px/1.45 system-ui,sans-serif}
+body{width:352px;margin:0}
+header,footer{display:flex;align-items:center;gap:10px;padding:16px 22px}
+header{font:700 21px "Avenir Next",system-ui;letter-spacing:-.04em}
+main{padding:0 22px 20px}
+#signal{display:flex;align-items:center;background:#281c48;color:white;padding:22px 24px;border-radius:18px;gap:10px;font-weight:650;margin:0 0 22px}
+#signal i{flex:1;background:repeating-linear-gradient(to right,#ff80b2 0 4px,transparent 4px 9px);height:2px;position:relative}
+#signal i:before,#signal i:after{content:"";position:absolute;top:-6px;box-sizing:border-box;width:14px;height:14px;border-radius:50%;border:3px solid #fff;background:#281c48}
+#signal i:after{right:0;background:#ff5296}
+body[data-view="account"] #signal{display:none}
+h1{font:700 26px/1.14 "Avenir Next",system-ui;letter-spacing:-.045em;margin:0}
+p{color:#524c66;margin:.65rem 0 1.25rem}
+input,button,output{display:block;width:100%;box-sizing:border-box;border:none;border-radius:12px;padding:11px 12px;font:inherit}
+button{background:#602ece;color:white;font-weight:650;cursor:pointer}
+button:disabled{opacity:.58}
+.plain{background:transparent;color:#281c48;margin-top:4px}
+.danger,#error{color:#98264c}
+button:hover{filter:brightness(1.35)}
+.plain:hover{background:#ede9fb;filter:none}
+input{border:1px solid #9389ad;font:16px monospace;margin:.4rem 0 1rem}
+output{background:#efe5ff;color:#5528b4;margin:0 0 14px;font-weight:650}
+footer{justify-content:space-between;background:#f0ecfb;font-size:13px}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid #5528b4;outline-offset:2px}
+[hidden]{display:none}

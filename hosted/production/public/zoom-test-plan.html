@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Zoom reviewer test plan · Tallylight</title>
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header><a href="/" class="brand"><img src="/mark.svg" width="40" height="40" alt="">Tallylight</a>
+<nav aria-label="Main"><a href="/setup">Setup</a><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav></header>
+<main>
+<h1>Zoom reviewer test plan</h1>
+<p>Use an active Zoom test account, the Zoom desktop client, a Google account that can start Meet calls and desktop Chrome with English Meet controls. This test changes the test account’s visible presence. Close any other calls and turn off other presence automation for this account.</p>
+<h2>1. Connect your browser</h2>
+<ol>
+<li>Install the production Tallylight extension using the package or store link supplied for review. For an unpacked review build, extract the ZIP, enable Developer mode in Chrome’s Extensions settings and select <strong>Load unpacked</strong>. Choose the directory containing the manifest.</li>
+<li>In that Chrome profile, open <a href="/review">reviewer access</a> and enter the private invitation from the submission. Each invitation works for one authorization. Tallylight has no separate password or administrator role.</li>
+<li>Complete Zoom authorization within ten minutes of entering your invitation. Open Tallylight from the toolbar and choose <strong>Connect Zoom</strong>. Sign in with your own Zoom test account. Review the three requested permissions and choose <strong>Allow</strong>. Shared access is unnecessary.</li>
+<li>Tallylight uses <code>user:read:user</code> to identify your account and check eligibility. Copy the single-use code on the return page. Reopen the popup in the same profile, paste the code and select <strong>Finish setup</strong> within five minutes.</li>
+<li>Choose <strong>Refresh status</strong>. Expect <strong>Connected</strong> and zero active Meet tabs. If you see Test mode, stop and <a href="/support">contact support</a> before continuing.</li>
+</ol>
+<h2>2. Verify each presence change</h2>
+<ol>
+<li>Set the Zoom test account to <strong>Available</strong>. Open <a href="https://meet.google.com/">Google Meet</a> in a new tab. Waiting in the lobby should leave the count at zero.</li>
+<li>Start or join a call. The extension detects the visible leave button. The service reads presence with <code>user:read:presence_status</code> and sets meeting presence with <code>user:update:presence_status</code>. Expect an in-page confirmation and <strong>In a Zoom Meeting</strong> in Zoom. Refresh the popup to see one active tab.</li>
+<li>Where your Google account permits it, join a different call in a second tab. Check for two active tabs. Leave only one call and verify the count drops to one while the Zoom indicator stays in a meeting.</li>
+<li>Leave the final call and keep the Meet page open. The service reads presence again and tries to restore <strong>Available</strong>. Check the banner, zero count and Zoom desktop indicator. Repeat with <strong>Away</strong> to test restoration of a different prior status.</li>
+<li>Set <strong>Do Not Disturb</strong> and repeat a join and leave. Expect the tab count to change without a Zoom update. Reset the test account to its original status.</li>
+</ol>
+<p>Rate limits can delay a change. A missed leave event normally expires after about 110 seconds plus scheduling delay. If you close the page before Zoom replies, check Zoom directly because the closed page cannot display a banner.</p>
+<h2>3. Remove the integration</h2>
+<p>After all calls end, choose <strong>Disconnect all browsers</strong> and confirm. The popup returns to setup. Remove Tallylight from Zoom Marketplace under Manage → Added Apps if still listed. To test Zoom-initiated removal instead, remove Tallylight in Zoom first and refresh the popup after the signed notification arrives. Request a fresh invitation privately through the review channel before another authorization.</p>
+<p><a href="/setup#remove">Removal instructions</a> · <a href="/support">Get help with a review</a></p>
+</main>
+</body>
+</html>
