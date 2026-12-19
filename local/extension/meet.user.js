@@ -19,7 +19,7 @@
   function showUpdate(status) {
     const label = labels.get(status);
     if (!label || joined !== (status === "In_A_Zoom_Meeting")) return;
-    showBanner("Zoom status updated to " + label);
+    showBanner(label);
   }
   // Inline SVG keeps the banner independent of Meet's styles and resource policy.
   function mark() {
@@ -42,7 +42,7 @@
     );
     return svg;
   }
-  function showBanner(message) {
+  function showBanner(label) {
     if (!document.body) return;
     banner?.remove();
     const host = document.createElement("div");
@@ -61,7 +61,11 @@
     name.textContent = "Tallylight";
     name.style.cssText = "display:block;color:#edd4ff;font:700 13px/18px system-ui;margin-bottom:2px";
     const status = document.createElement("div");
-    status.textContent = message;
+    status.textContent = "Zoom status updated to ";
+    const value = document.createElement("span");
+    value.style.whiteSpace = "nowrap";
+    value.textContent = label;
+    status.append(value);
     copy.append(name, status);
     root.append(panel);
     document.body.append(host);

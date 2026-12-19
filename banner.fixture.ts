@@ -41,7 +41,11 @@ export function bannerFixture() {
         expect(svg.children.map(node => node.tag)).toEqual([...Array(5).fill("path"), "circle"]);
         expect(svg.children[5].attrs).toMatchObject({fill: "#ff5296", stroke: "#ffffff"});
         expect(copy.children[0].textContent).toBe("Tallylight");
-        return copy.children[1].textContent;
+        const status = copy.children[1];
+        const value = status.children[0];
+        expect(value.style.whiteSpace).toBe("nowrap");
+        expect(value.textContent).toMatch(/^(In a meeting|Available|Away)$/);
+        return status.textContent + value.textContent;
       });
     },
     checkDismissal() {
