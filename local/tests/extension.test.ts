@@ -1,3 +1,4 @@
+import {bannerFixture} from "../../banner.fixture";
 import {test, expect} from "bun:test";
 import {runInNewContext} from "node:vm";
 const script = await Bun.file("extension/meet.user.js").text();
@@ -30,7 +31,8 @@ test("lobby, two calls, background tab, leave and close", () => {
 
 for (const permission of ["granted", "default", "denied"]) {
   test("only confirmed Zoom writes show in-page banners with permission " + permission, async () => {
-    const notices:string[]=[], banners:string[]=[];
+    const notices:string[]=[];
+    const banner=bannerFixture();
     const resolve:((value:unknown)=>void)[]=[];
     let inCall=true;
     const handlers:Record<string,Function>={};
@@ -41,29 +43,29 @@ for (const permission of ["granted", "default", "denied"]) {
         constructor(message:string){notices.push(message)}
       },
       document:{
-        documentElement:{}, body:{append(node:any){banners.push(node.textContent)}},
-        createElement:()=>({style:{},setAttribute(){},remove(){}}),
+        ...banner.document,
         querySelectorAll:()=>inCall?[{getClientRects:()=>[{}],getAttribute:()=>null}]:[],
       },
       getComputedStyle:()=>({visibility:"visible"}),
       addEventListener:(k:string,f:Function)=>handlers[k]=f,
       MutationObserver:class{observe(){}disconnect(){}},
-      setTimeout(){},clearTimeout(){},setInterval(){},clearInterval(){},
+      setTimeout:banner.setTimeout,clearTimeout(){},setInterval(){},clearInterval(){},
       fetch:()=>new Promise(r=>resolve.push(r)), console:{warn(){}}
     });
     async function reply(status:number,confirmed?:string) {
       resolve.shift()!({status,ok:status<400,json:async()=>({confirmed})});
       await Bun.sleep(0);
     }
-    expect(banners).toEqual([]);
+    expect(banner.messages()).toEqual([]);
     await reply(200,"In_A_Zoom_Meeting");
-    expect(banners).toEqual(["Zoom status updated to In a meeting"]);
+    expect(banner.messages()).toEqual(["Zoom status updated to In a meeting"]);
     const change=()=>{inCall=!inCall;handlers.visibilitychange()};
     change();await reply(200,"Available");
     change();await reply(204);
     change();await reply(429);
     change();change();await reply(200,"In_A_Zoom_Meeting");await reply(200,"Away");
-    expect(banners).toEqual(["Zoom status updated to In a meeting","Zoom status updated to Available","Zoom status updated to Away"]);
+    expect(banner.messages()).toEqual(["Zoom status updated to In a meeting","Zoom status updated to Available","Zoom status updated to Away"]);
+    banner.checkDismissal();
     expect(notices).toEqual([]);
   });
 }

@@ -1,3 +1,4 @@
+import { bannerFixture } from "../../banner.fixture";
 import { expect, test } from "bun:test";
 import { runInNewContext } from "node:vm";
 import { join } from "node:path";
@@ -124,4 +125,42 @@ test("site and store assets have correct links, formats and dimensions", async (
     expect(bytes.length).toBeLessThan(1_000_000);
     if (name.startsWith("chrome-")) expect(bytes[25]).toBe(2);
   }
+});
+
+test("packaged Meet script brands only confirmed changes that match the current call", async () => {
+  const banner = bannerFixture();
+  let active = true;
+  let inspect: () => void;
+  const replies: ((value: object) => void)[] = [];
+  runInNewContext(file("meet.js").toString(), {
+    crypto,
+    chrome: { runtime: { sendMessage: () => new Promise(resolve => replies.push(resolve)) } },
+    document: {
+      ...banner.document,
+      querySelectorAll: () => active ? [{ getClientRects: () => [{}], getAttribute: () => null }] : [],
+    },
+    addEventListener(name: string, handler: () => void) {
+      if (name === "visibilitychange") inspect = handler;
+    },
+    getComputedStyle: () => ({visibility: "visible"}),
+    MutationObserver: class { observe() {} },
+    setTimeout: banner.setTimeout, clearTimeout() {}, setInterval() {}, clearInterval() {},
+  });
+  const change = () => { active = !active; inspect(); };
+  async function reply(value: object) {
+    replies.shift()!(value);
+    await Bun.sleep(0);
+  }
+  expect(banner.messages()).toEqual([]);
+  await reply({confirmed: "In_A_Zoom_Meeting"});
+  change(); await reply({confirmed: "Available"});
+  change(); await reply({pending: true});
+  change(); await reply({error: "unavailable"});
+  change(); change();
+  await reply({confirmed: "In_A_Zoom_Meeting"});
+  await reply({confirmed: "Away"});
+  expect(banner.messages()).toEqual([
+    "Zoom status updated to In a meeting", "Zoom status updated to Available", "Zoom status updated to Away",
+  ]);
+  banner.checkDismissal();
 });

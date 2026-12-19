@@ -21,18 +21,53 @@
     if (!label || joined !== (status === "In_A_Zoom_Meeting")) return;
     showBanner("Zoom status updated to " + label);
   }
+  // Inline SVG keeps the banner independent of Meet's styles and resource policy.
+  function mark() {
+    function shape(name, attributes) {
+      const element = document.createElementNS("http://www.w3.org/2000/svg", name);
+      for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
+      return element;
+    }
+    const svg = shape("svg", {
+      viewBox: "0 0 128 128", width: "36", height: "36", "aria-hidden": "true", focusable: "false",
+    });
+    svg.style.flex = "none";
+    svg.append(
+      shape("path", { fill: "#5528b4", d: "M44 43H84V93L44 119Z" }),
+      shape("path", { fill: "#b82083", d: "M44 74 84 46V93L44 119Z" }),
+      shape("path", { fill: "#ff5296", d: "M44 74 84 102 44 119Z" }),
+      shape("path", { fill: "#8745fa", d: "M4 47 31 9H97L124 47Z" }),
+      shape("path", { fill: "#e083ff", d: "M4 47 31 9H74L47 47Z" }),
+      shape("circle", { cx: "84", cy: "28", r: "12", fill: "#ff5296", stroke: "#ffffff", "stroke-width": "3" }),
+    );
+    return svg;
+  }
   function showBanner(message) {
     if (!document.body) return;
     banner?.remove();
-    const node = document.createElement("div");
-    node.setAttribute("role", "status");
-    node.textContent = message;
-    node.style.cssText = "position:fixed;top:16px;right:16px;z-index:2147483647;" +
-      "background:#202124;color:white;padding:12px 16px;border-radius:10px;" +
-      "box-shadow:0 2px 8px #0003;font:500 14px/20px system-ui;pointer-events:none";
-    document.body.append(node);
-    banner = node;
-    setTimeout(() => node.remove(), 3500);
+    const host = document.createElement("div");
+    host.style.cssText = "all:initial!important;position:fixed!important;top:16px!important;right:16px!important;" +
+      "z-index:2147483647!important;pointer-events:none!important;max-width:calc(100vw - 32px)!important";
+    const root = host.attachShadow({mode:"closed"});
+    const panel = document.createElement("div");
+    panel.setAttribute("role", "status");
+    panel.setAttribute("aria-atomic", "true");
+    panel.setAttribute("dir", "ltr");
+    panel.setAttribute("lang", "en");
+    panel.style.cssText = "display:flex;align-items:center;gap:12px;background:#211b32;color:#fff;" +
+      "padding:12px 16px;border-radius:14px;box-shadow:0 4px 18px #16112440;font:500 14px/20px system-ui";
+    const copy = document.createElement("div");
+    const name = document.createElement("strong");
+    name.textContent = "Tallylight";
+    name.style.cssText = "display:block;color:#edd4ff;font:700 13px/18px system-ui;margin-bottom:2px";
+    const status = document.createElement("div");
+    status.textContent = message;
+    copy.append(name, status);
+    root.append(panel);
+    document.body.append(host);
+    panel.append(mark(), copy);
+    banner = host;
+    setTimeout(() => host.remove(), 3500);
   }
   async function send(active) {
     const path = '/v1/' + id + '/' + (++seq) + '/' + (active ? 'join' : 'leave');
